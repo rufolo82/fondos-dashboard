@@ -40,9 +40,19 @@ if st.button("🔄 Actualizar datos"):
 
 df = load_data()
 
+if df.empty:
+    st.error("❌ No se han podido cargar datos de los fondos. Intenta actualizar más tarde.")
+    st.stop()
+
 st.sidebar.header("Filtros")
+
+if "País" not in df.columns:
+    st.error("❌ La columna 'País' no está disponible en los datos.")
+    st.stop()
+
 countries = sorted(df["País"].dropna().unique())
 ratings = sorted(df["⭐ Morningstar"].dropna().unique())
+
 
 sel_countries = st.sidebar.multiselect("País", countries, default=countries)
 sel_ratings = st.sidebar.multiselect("Rating", ratings, default=ratings)
