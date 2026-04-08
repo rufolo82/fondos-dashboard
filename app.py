@@ -1,3 +1,5 @@
+import io
+
 import streamlit as st
 import pandas as pd
 
@@ -61,8 +63,12 @@ df = df[df["País"].isin(sel_countries) & df["⭐ Morningstar"].isin(sel_ratings
 
 st.dataframe(df, use_container_width=True)
 
+buffer = io.BytesIO()
+df.to_excel(buffer, index=False, engine="openpyxl")
+
 st.download_button(
     "📥 Exportar a Excel",
-    data=df.to_excel(index=False),
-    file_name="fondos.xlsx"
+    data=buffer.getvalue(),
+    file_name="fondos.xlsx",
+    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
 )
