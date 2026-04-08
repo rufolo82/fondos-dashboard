@@ -5,6 +5,6 @@ def get_yahoo_returns(ticker):
         data = yf.Ticker(ticker).history(period="ytd")
         if data.empty:
             return "N/D"
-        return round((data["Close"][-1] / data["Close"][0] - 1) * 100, 2)
+        return round((data["Close"].iloc[-1] / data["Close"].iloc[0] - 1) * 100, 2)
     except:
         return "N/D"
